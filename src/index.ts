@@ -1,17 +1,32 @@
 import "dotenv/config"
 import Fastify from "fastify";
+import { ZodTypeProvider, validatorCompiler, serializerCompiler } from "fastify-type-provider-zod";
+import z from "zod";
 
-const fastify = Fastify({
+const app = Fastify({
   logger: true,
 });
 
-fastify.get("/", async function handler() {
-  return { hello: "world" };
+app.setValidatorCompiler(validatorCompiler);
+app.setSerializerCompiler(serializerCompiler);
+
+app.withTypeProvider<ZodTypeProvider>().route({
+  method: "GET",
+  url: "/",
+  schema: {
+    description: "Hello world!",
+    tags: ["Hello world"],
+    response: {
+      200: z.object({
+        message: z.string(),
+      }),
+    },
+  },
+  handler: () => {
+    return {
+      message: "Hello world",
+    };
+  },
 });
 
-try {
-  await fastify.listen({ port: Number(process.env.PORT) ?? 8081});
-} catch (err) { 
-  fastify.log.error(err);
-  process.exit(1);
-}
+app.listen({ port: Number(process.env.PORT) || 8081 });
