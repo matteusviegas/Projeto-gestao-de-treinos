@@ -2,21 +2,24 @@
   "name": "projecttrainnersystemapi",
   "version": "1.0.0",
   "description": "",
-  "type" : "module",
+  "type": "commonjs",
   "scripts": {
-"dev" :"tsx --watch src/index.ts"
+    "dev": "tsx --watch src/index.ts"
   },
-  "engines" :{
-"node":"24.x"
+  "engines": {
+    "node": "24.x"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@types/node": "^24.11.0",
     "eslint": "^9.39.2",
     "prettier": "^3.8.1",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5"
   }
 }
