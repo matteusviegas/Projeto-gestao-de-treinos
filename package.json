@@ -16,10 +16,16 @@
     "@types/node": "^24.11.0",
     "eslint": "^9.39.2",
     "prettier": "^3.8.1",
+    "prisma": "^7.4.0",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@fastify/cors": "^11.2.0",
     "@fastify/swagger": "^9.7.0",
-    "@fastify/swagger-ui": "^5.2.5"
+    "@fastify/swagger-ui": "^5.2.5",
+    "@prisma/adapter-pg": "^7.4.0",
+    "@prisma/client": "^7.4.0",
+    "better-auth": "^1.4.18"
   }
 }
