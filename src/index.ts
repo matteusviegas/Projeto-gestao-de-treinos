@@ -1,8 +1,8 @@
 import "dotenv/config"
 
 import Fastify from "fastify"
-import z from "zod"
-
+import z, { slugify } from "zod"
+import fastifyApiReference from "@scalar/fastify-api-reference";
 import fastifySwagger from "@fastify/swagger"
 import fastifySwaggerUI from "@fastify/swagger-ui"
 
@@ -39,14 +39,31 @@ await app.register(fastifySwagger, {
   transform: jsonSchemaTransform,
 });
 
-await app.register(fastifySwaggerUI, {
-  routePrefix: "/docs",
-})
+
 
 await app.register(fastifyCors, {
   origin:["http://localhost:3000"],
   Credential: true,
 });
+
+await app.register(fastifyApiReference, {
+  routePrefix: "./docs",
+  configuration: {
+    sources:[
+      {
+        title: "Coach API",
+        slug: "coach-api",
+        url: "/swagger.json",
+      },
+      {
+        title: "Bootcamp projeto treino API ",
+        slug: "bootcamp-projeto-api",
+        url: "/api/auth/open-api/generate-schema",
+      },
+    ],
+  },
+});
+
 
 app.withTypeProvider<ZodTypeProvider>().route({
   method: "GET",
@@ -104,3 +121,4 @@ app.route({
   }
 });
 app.listen({ port: Number(process.env.PORT) || 8081 })
+
